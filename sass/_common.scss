@@ -1,0 +1,83 @@
+@use "variables" as *;
+@use "mixin" as *;
+
+html{
+  scroll-behavior: smooth;
+}
+
+body{
+    font-family: $serif, $serif-jp, $sans-jp, serif, sans-serif;
+}
+
+.section{
+    &-container{
+        max-width: 1280px;
+        margin: 0 auto;
+    }
+
+    &-headline{
+        margin-bottom: 32px;
+        line-height: 1;
+        letter-spacing: 0.01em;
+
+          @include mq(sp){
+            margin-bottom: 24px;
+          }
+
+        &--white{
+            color: $text-white;
+        }
+        
+        &--brown{
+            color: $text-brown;
+        }
+        
+        &--black{
+            color: $text-black;
+        }
+        &__en{
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 500;
+
+              @include mq(sp){
+                font-size: 12px;
+              }
+        }
+
+        &__ja{
+            font-size: 40px;
+            font-weight: 500;
+
+              @include mq(sp){
+                font-size: 24px;
+              }
+        }
+    }
+    &__lead{
+        margin-bottom: 32px;
+        line-height: 1;
+        text-align: center;
+
+          @include mq(sp){
+            margin-bottom: 24px;
+            font-size: 14px;
+            line-height: 1.5;
+          }
+
+        &--white{
+            color: $text-white;
+        }
+
+        &--black{
+            color: $text-black;
+        }
+    }
+}
+
+.pc-none{
+    display: none;
+      @include mq(sp){
+        display: block;
+      }
+}
